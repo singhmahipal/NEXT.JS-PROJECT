@@ -1,7 +1,8 @@
-"use client"
+"use client";
 import Image from "next/image";
 import { generateTextContent } from "@/app/actions/aiActions";
 import { useState } from "react";
+import ReactMarkdown from "react-markdown";
 
 export default function Home() {
   const [prompt, setPrompt] = useState<string>("");
@@ -10,7 +11,7 @@ export default function Home() {
   const handleSendPrompt = async () => {
     const response = await generateTextContent(prompt);
     setOutput(response);
-    setPrompt("")
+    setPrompt("");
   };
 
   return (
@@ -18,7 +19,7 @@ export default function Home() {
       {output && (
         <div>
           <h1 className="text-2xl font-bold mb-4">AI response:</h1>
-          {output}
+          <ReactMarkdown>{output}</ReactMarkdown>
         </div>
       )}
       <div className="input-area fixed bottom-6 px-24 py-2 flex items-center justify-between w-full">
@@ -29,7 +30,10 @@ export default function Home() {
           className="border p-2 rounded-md w-[80%] outline-none"
           placeholder="type your message here"
         />
-        <button onClick={handleSendPrompt} className="bg-neutral-700 text-white p-2 cursor-pointer rounded-md ml-4 w-[18%]">
+        <button
+          onClick={handleSendPrompt}
+          className="bg-neutral-700 text-white p-2 cursor-pointer rounded-md ml-4 w-[18%]"
+        >
           send
         </button>
       </div>
